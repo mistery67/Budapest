@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budapest · Guía Interactiva de Pareja (1–5 Enero)</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes elegantes: Playfair Display para títulos, Inter para lectura y Great Vibes para el mensaje -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <!-- Iconos Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        danube: {
+                            950: '#070d19',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        cream: '#fdfbf7',
+                        burgundy: '#881337',
+                        /* Colores oficiales del transporte BKK Budapest */
+                        bkkM1: '#ffd800',
+                        bkkM2: '#e41f18',
+                        bkkM3: '#005ca9',
+                        bkkM4: '#4ca22f',
+                        bkkTram: '#ffd800',
+                        bkkBus: '#009fe3',
+                        bkk100E: '#e5007d',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            background-color: #fdfbf7;
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-header {
+            background: rgba(15, 23, 42, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+        }
+        .step-line::before {
+            content: '';
+            position: absolute;
+            top: 2.25rem;
+            bottom: -1.5rem;
+            left: 1.15rem;
+            width: 2px;
+            background: linear-gradient(to bottom, #f59e0b, #e2e8f0);
+            z-index: 0;
+        }
+        .step-item:last-child .step-line::before {
+            display: none;
+        }
+    </style>
+</head>
+<body class="pb-24 antialiased selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- PANTALLA DE BIENVENIDA ROMÁNTICA PARA BLANQUITA -->
+    <div id="loveModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md transition-opacity duration-500">
+        <div class="relative max-w-md w-full bg-gradient-to-b from-[#fffbf5] to-[#fef3c7] border-2 border-amber-400/70 rounded-3xl p-7 text-center shadow-2xl overflow-hidden">
+            <div class="text-2xl mb-2 animate-bounce">💖 ✨ 💕</div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-rose-700 bg-rose-100/80 px-3 py-1 rounded-full mb-3">
+                Nuestra escapada · 1–5 Enero
+            </span>
+            <h2 style="font-family: 'Great Vibes', cursive;" class="text-5xl sm:text-6xl text-rose-700 leading-tight my-2 drop-shadow-sm">
+                Te quiero mucho Blanquita
+            </h2>
+            <p class="text-sm text-slate-700 mt-3 leading-relaxed">
+                He preparado toda nuestra guía de <strong>Budapest</strong> paso a paso para disfrutar cada rincón juntos. ❤️🥂
+            </p>
+            <div class="mt-4 text-xl tracking-widest">
+                💗 🇭🇺 ✈️ 💗
+            </div>
+            <button onclick="cerrarMensajeAmor()" 
+                class="mt-6 w-full py-3 px-6 rounded-2xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white font-bold text-sm shadow-lg transition-transform active:scale-95 cursor-pointer">
+                Ver nuestro viaje ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- CABECERA PRINCIPAL + CONVERSOR RÁPIDO FIJO -->
+    <header class="glass-header text-white sticky top-0 z-50 border-b border-amber-500/20 shadow-lg">
+        <div class="max-w-3xl mx-auto px-4 pt-3 pb-2.5">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-amber-400 text-xs font-bold uppercase tracking-wider bg-amber-500/15 px-2 py-0.5 rounded-full border border-amber-400/30">1–5 Enero</span>
+                        <span class="text-slate-400 text-xs">Base: Kertész u. 33</span>
+                    </div>
+                    <h1 class="font-serif text-xl sm:text-2xl font-bold text-white tracking-tight mt-0.5">Budapest en Pareja ✨</h1>
+                </div>
+
+                <!-- Mini Conversor HUF <-> EUR en tiempo real -->
+                <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-2 flex items-center gap-1.5 shadow-inner">
+                    <div class="flex flex-col">
+                        <label for="hufInput" class="text-[10px] text-amber-400 font-semibold uppercase leading-none mb-1">Conversor HUF → €</label>
+                        <div class="flex items-center gap-1">
+                            <input type="number" id="hufInput" placeholder="10000" inputmode="numeric"
+                                class="w-20 sm:w-24 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-2 py-1 rounded-lg border border-slate-600 focus:outline-none focus:border-amber-400"
+                                oninput="convertHufToEur()">
+                            <span class="text-xs text-slate-400 font-medium">Ft</span>
+                            <span class="text-amber-400 font-bold text-xs">=</span>
+                            <span id="eurOutput" class="text-xs sm:text-sm font-bold text-emerald-400 min-w-[46px] text-right">25,00 €</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MENÚ DE NAVEGACIÓN PRINCIPAL (4 Pestañas) -->
+            <nav class="flex gap-1.5 mt-3 overflow-x-auto no-scrollbar pb-0.5" aria-label="Secciones principales">
+                <button onclick="switchMainTab('itinerario')" id="tab-itinerario"
+                    class="main-tab-btn flex-1 min-w-[88px] py-2 px-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-all bg-amber-500 text-slate-950 shadow-md">
+                    <i class="ph-bold ph-map-trifold text-base"></i>
+                    <span>Día a Día</span>
+                </button>
+                <button onclick="switchMainTab('reservas')" id="tab-reservas"
+                    class="main-tab-btn flex-1 min-w-[95px] py-2 px-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-all bg-slate-800/80 text-slate-300 hover:bg-slate-700">
+                    <i class="ph-bold ph-ticket text-base"></i>
+                    <span>Reservas</span>
+                    <span id="bookingBadge" class="bg-amber-500/20 text-amber-300 text-[10px] px-1.5 py-0.2 rounded-full">0/7</span>
+                </button>
+                <button onclick="switchMainTab('transporte')" id="tab-transporte"
+                    class="main-tab-btn flex-1 min-w-[95px] py-2 px-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-all bg-slate-800/80 text-slate-300 hover:bg-slate-700">
+                    <i class="ph-bold ph-train text-base"></i>
+                    <span>Transporte</span>
+                </button>
+                <button onclick="switchMainTab('mochila')" id="tab-mochila"
+                    class="main-tab-btn flex-1 min-w-[95px] py-2 px-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-all bg-slate-800/80 text-slate-300 hover:bg-slate-700">
+                    <i class="ph-bold ph-backpack text-base"></i>
+                    <span>Mochila</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="max-w-3xl mx-auto px-4 pt-4">
+
+        <!-- =====================================================================
+             SECCIÓN 1: ITINERARIO DÍA A DÍA
+             ===================================================================== -->
+        <section id="section-itinerario" class="main-section">
+            <!-- Selector horizontal de Días -->
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3">
+                <button onclick="selectDay(1)" id="day-btn-1" class="day-btn shrink-0 px-3.5 py-2 rounded-xl border text-left transition-all bg-slate-900 text-white border-slate-900 shadow-sm">
+                    <div class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">Vie 1 Ene</div>
+                    <div class="text-xs sm:text-sm font-bold">Llegada y Luces</div>
+                </button>
+                <button onclick="selectDay(2)" id="day-btn-2" class="day-btn shrink-0 px-3.5 py-2 rounded-xl border text-left transition-all bg-white text-slate-700 border-slate-200 hover:border-amber-400">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Sáb 2 Ene</div>
+                    <div class="text-xs sm:text-sm font-bold">Parlamento y Ópera</div>
+                </button>
+                <button onclick="selectDay(3)" id="day-btn-3" class="day-btn shrink-0 px-3.5 py-2 rounded-xl border text-left transition-all bg-white text-slate-700 border-slate-200 hover:border-amber-400">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Dom 3 Ene</div>
+                    <div class="text-xs sm:text-sm font-bold">Széchenyi y Barco</div>
+                </button>
+                <button onclick="selectDay(4)" id="day-btn-4" class="day-btn shrink-0 px-3.5 py-2 rounded-xl border text-left transition-all bg-white text-slate-700 border-slate-200 hover:border-amber-400">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Lun 4 Ene</div>
+                    <div class="text-xs sm:text-sm font-bold">Buda y The Magic</div>
+                </button>
+                <button onclick="selectDay(5)" id="day-btn-5" class="day-btn shrink-0 px-3.5 py-2 rounded-xl border text-left transition-all bg-white text-slate-700 border-slate-200 hover:border-amber-400">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Mar 5 Ene</div>
+                    <div class="text-xs sm:text-sm font-bold">Vuelta a casa</div>
+                </button>
+            </div>
+
+            <!-- Contenedor dinámico del Día seleccionado -->
+            <div id="day-content-container"></div>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN 2: RESERVAS, PRECIOS Y CARNÉ DE ESTUDIANTE UE
+             ===================================================================== -->
+        <section id="section-reservas" class="main-section hidden space-y-5">
+            
+            <!-- Banner Carné de Estudiante UE (18 años) -->
+            <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white rounded-2xl p-5 border border-amber-500/30 shadow-lg">
+                <div class="flex items-start gap-3">
+                    <div class="bg-amber-500 text-slate-950 p-2.5 rounded-xl shrink-0">
+                        <i class="ph-bold ph-student text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Ahorro clave (Tenéis 18 años)</span>
+                        <h2 class="font-serif text-xl font-bold mt-0.5">Cómo conseguir el 50 % en el Parlamento</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                            Para estudiantes de la Unión Europea de <strong>6 a 24 años</strong>, la entrada al Parlamento baja de <span class="line-through text-slate-400">7.000 HUF</span> a <strong>3.500 HUF (~8,75 €)</strong> por persona. No existe un "carné único europeo" que haya que pedir en Bruselas: en taquilla os piden <strong>DNI/Pasaporte + un carné de estudiante en vigor</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+                        <div class="font-bold text-amber-400 flex items-center gap-1.5 mb-1">
+                            <i class="ph-bold ph-check-circle"></i> Opción 1: Tu carné de instituto / uni
+                        </div>
+                        <p class="text-slate-300 leading-relaxed">Si estás estudiando Bachillerato, FP o Universidad en España, lleva tu carné físico o la app oficial de tu centro donde se vea tu foto, nombre y curso actual (2026/2027).</p>
+                    </div>
+                    <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+                        <div class="font-bold text-amber-400 flex items-center gap-1.5 mb-1">
+                            <i class="ph-bold ph-globe"></i> Opción 2: Carné ISIC Internacional
+                        </div>
+                        <p class="text-slate-300 leading-relaxed">Si no tienes tarjeta física de tu centro, puedes sacarte online el <strong>Carné ISIC</strong> en 24–48 h subiendo tu matrícula y DNI (~11 €). Es válido en todo el mundo.</p>
+                        <a href="https://isic.es/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-amber-400 font-bold underline mt-2">
+                            Solicitar ISIC España <i class="ph-bold ph-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumen Económico Estimado -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 card-shadow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">Presupuesto Actividades + Transporte (2 personas)</h3>
+                        <p class="text-xs text-slate-500">Calculado con descuento estudiante UE en Parlamento y cambio ~400 HUF/€</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-lg sm:text-xl font-bold text-emerald-700">~230 € – 280 €</div>
+                        <div class="text-[11px] font-medium text-slate-500">92.000 – 112.000 HUF (los 2)</div>
+                    </div>
+                </div>
+                <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+                    <span>Progreso de reservas marcadas:</span>
+                    <span id="bookingProgressText" class="font-bold text-amber-600">0 de 7 listas</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2 rounded-full mt-1.5 overflow-hidden">
+                    <div id="bookingProgressBar" class="bg-amber-500 h-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Lista interactiva de Reservas con enlaces directos -->
+            <div id="bookings-list" class="space-y-3"></div>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN 3: TRANSPORTE PASO A PASO EN BUDAPEST
+             ===================================================================== -->
+        <section id="section-transporte" class="main-section hidden space-y-4">
+            
+            <!-- Alerta App BudapestGO -->
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+                <div class="bg-amber-500 text-white p-2 rounded-xl shrink-0 mt-0.5">
+                    <i class="ph-bold ph-device-mobile text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-slate-900 text-sm sm:text-base">Descarga la app "BudapestGO" antes de volar</h2>
+                    <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                        Es la app oficial de transporte (BKK). Compras los billetes con tarjeta desde el móvil y solo tienes que escanear el código QR que hay en la puerta del autobús o en la entrada del metro antes de subir.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 1: Aeropuerto Bus 100E -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 card-shadow">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-[#e5007d] text-white font-bold text-xs px-2.5 py-1 rounded-lg">BUS 100E</span>
+                        <h3 class="font-bold text-slate-900 text-base">Aeropuerto ↔ Centro</h3>
+                    </div>
+                    <span class="text-xs font-bold bg-slate-100 text-slate-800 px-2.5 py-1 rounded-lg">2.500 HUF (~6,25 €) / trayecto</span>
+                </div>
+                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                    <li class="flex items-start gap-2">
+                        <i class="ph-bold ph-warning-circle text-rose-600 text-base shrink-0 mt-0.5"></i>
+                        <span><strong>Billete independiente:</strong> La Travelcard de 72 h <strong>NO vale</strong> en el 100E. Puedes pagar acercando tu tarjeta/móvil (Apple Pay / Google Pay) al lector naranja dentro del bus al subir, o comprarlo en BudapestGO.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="ph-bold ph-clock text-amber-600 text-base shrink-0 mt-0.5"></i>
+                        <span><strong>Viernes 1 de enero (Festivo):</strong> Funciona 24 h, pero al ser Año Nuevo pasa cada 15–20 min (tarda ~40 min hasta el centro).</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="ph-bold ph-map-pin text-slate-900 text-base shrink-0 mt-0.5"></i>
+                        <span><strong>Vuestra parada:</strong> Bajaos en <strong>Deák Ferenc tér</strong> (última parada). Desde ahí tenéis 15 min andando recto por <em>Király utca</em> hasta vuestro alojamiento en <strong>Kertész utca 33</strong>.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tarjeta 2: Travelcard 72h -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 card-shadow">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-emerald-600 text-white font-bold text-xs px-2.5 py-1 rounded-lg">72H PASS</span>
+                        <h3 class="font-bold text-slate-900 text-base">Budapest Travelcard 72 horas</h3>
+                    </div>
+                    <span class="text-xs font-bold bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-lg">5.750 HUF (~14,40 €) / pers.</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    Incluye viajes ilimitados en <strong>todos los metros (M1, M2, M3, M4), tranvías (4, 6, 19, 41, 47, 49) y autobuses urbanos (como el Bus 16 al Castillo)</strong>.
+                </p>
+                <div class="mt-3 bg-slate-900 text-white rounded-xl p-3 text-xs">
+                    <div class="font-bold text-amber-400 mb-1">💡 Truco exacto de activación:</div>
+                    No la activéis el viernes 1 al llegar (ese día vais a pie). Activadla el <strong>Sábado 2 de enero a las 09:20</strong> antes de entrar al metro hacia el Parlamento. Así os dura exactamente hasta el <strong>Martes 5 de enero a las 09:20</strong> (cuando ya estáis en el aeropuerto).
+                </div>
+            </div>
+
+            <!-- Tarjeta 3: Vuestras 3 estaciones clave -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 card-shadow">
+                <h3 class="font-bold text-slate-900 text-base mb-3">Vuestras estaciones alrededor de Kertész utca 33</h3>
+                <div class="space-y-3 text-xs sm:text-sm">
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center gap-2.5">
+                            <span class="bg-[#ffd800] text-slate-950 font-black px-2 py-1 rounded-md text-xs">M1</span>
+                            <div>
+                                <div class="font-bold text-slate-900">Oktogon (Línea Amarilla)</div>
+                                <div class="text-xs text-slate-500">Para ir a Ópera, The Magic, Széchenyi, Plaza de los Héroes y Pista de Hielo</div>
+                            </div>
+                        </div>
+                        <span class="font-semibold text-slate-700 shrink-0">9 min a pie</span>
+                    </div>
+
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center gap-2.5">
+                            <span class="bg-[#ffd800] text-slate-950 font-black px-2 py-1 rounded-md text-xs">4 / 6</span>
+                            <div>
+                                <div class="font-bold text-slate-900">Király utca / Erzsébet körút</div>
+                                <div class="text-xs text-slate-500">Tranvía 24 horas que recorre todo el gran bulevar</div>
+                            </div>
+                        </div>
+                        <span class="font-semibold text-slate-700 shrink-0">2 min a pie</span>
+                    </div>
+
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center gap-2.5">
+                            <span class="bg-[#e41f18] text-white font-black px-2 py-1 rounded-md text-xs">M2</span>
+                            <div>
+                                <div class="font-bold text-slate-900">Deák Ferenc tér / Blaha Lujza tér</div>
+                                <div class="text-xs text-slate-500">Conexión con Parlamento (M2), Bus 16 (Buda) y Bus 100E</div>
+                            </div>
+                        </div>
+                        <span class="font-semibold text-slate-700 shrink-0">12–15 min a pie</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN 4: MOCHILA, TERMAS Y DETALLES IMPORTANTES
+             ===================================================================== -->
+        <section id="section-mochila" class="main-section hidden space-y-4">
+            
+            <!-- Consejos clave de Budapest en Enero -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 card-shadow space-y-3">
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-slate-900">Detalles que os salvarán el viaje</h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                    <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100">
+                        <div class="font-bold text-blue-950 flex items-center gap-1.5 mb-1">
+                            <i class="ph-bold ph-thermometer-cold text-blue-600"></i> Frío y horas de luz
+                        </div>
+                        <p class="text-slate-700 leading-relaxed">En enero hace entre <strong>-2 °C y 4 °C</strong> (humedad cerca del Danubio). Anochece muy pronto: a las <strong>16:10</strong> ya es de noche y encienden la iluminación monumental del Parlamento y puentes hasta las 22:00/23:00.</p>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-100">
+                        <div class="font-bold text-amber-950 flex items-center gap-1.5 mb-1">
+                            <i class="ph-bold ph-coins text-amber-600"></i> Pagos y Propinas (12–15 %)
+                        </div>
+                        <p class="text-slate-700 leading-relaxed">Se paga todo con tarjeta/móvil (no hace falta cambiar mucho efectivo). <strong>Ojo:</strong> casi todos los restaurantes añaden automáticamente un <strong>12 %–15 % de cargo de servicio</strong> en la cuenta, así que no hace falta dejar propina extra.</p>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-100">
+                        <div class="font-bold text-rose-950 flex items-center gap-1.5 mb-1">
+                            <i class="ph-bold ph-swimming-pool text-rose-600"></i> Normas en Termas Széchenyi
+                        </div>
+                        <p class="text-slate-700 leading-relaxed">Es obligatorio llevar <strong>chanclas</strong> para caminar por el recinto (si no llevas, te obligan a comprarlas allí caras) y <strong>toalla o albornoz</strong>. Gorro de baño solo si entras a la piscina central de natación (en las dos exteriores calientes no hace falta).</p>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                        <div class="font-bold text-emerald-950 flex items-center gap-1.5 mb-1">
+                            <i class="ph-bold ph-plug text-emerald-600"></i> Enchufes e Internet
+                        </div>
+                        <p class="text-slate-700 leading-relaxed">Enchufes exactamente iguales que en España (230V, tipo C/F). Tu tarifa móvil española tiene <strong>Roaming gratuito de la UE</strong> en Hungría (datos y llamadas igual que en España).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checklist interactiva guardada en el móvil -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 card-shadow">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-base">Checklist de Maleta y Mochila</h3>
+                        <p class="text-xs text-slate-500">Se guarda automáticamente en este navegador</p>
+                    </div>
+                    <button onclick="resetPackingList()" class="text-xs text-slate-400 hover:text-rose-600 underline">Reiniciar</button>
+                </div>
+                <div id="packing-list" class="space-y-2"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SCRIPT DE DATOS E INTERACTIVIDAD -->
+    <script>
+        const HUF_RATE = 400;
+
+        function convertHufToEur() {
+            const val = parseFloat(document.getElementById('hufInput').value);
+            const out = document.getElementById('eurOutput');
+            if (!val || isNaN(val)) {
+                out.textContent = "0,00 €";
+                return;
+            }
+            const eur = (val / HUF_RATE).toFixed(2).replace('.', ',');
+            out.textContent = `${eur} €`;
+        }
+
+        // =========================================================================
+        // BASE DE DATOS DEL ITINERARIO (REDISTRIBUCIÓN DEFINITIVA)
+        // =========================================================================
+        const itineraryData = {
+            1: {
+                title: "Viernes 1 de enero · Llegada y Noche Iluminada",
+                subtitle: "Festivo de Año Nuevo en Hungría · Ritmo tranquilo en Pest",
+                alert: "Hoy es festivo nacional (1 de enero): el Parlamento y los supermercados están cerrados. Los puestos de la plaza de la Basílica cierran a las 18:00, pero las luces navideñas siguen encendidas y el mercadillo de Városháza Park abre hasta el 10 de enero.",
+                steps: [
+                    {
+                        time: "16:40",
+                        title: "Aterrizaje en Budapest (Terminal 2)",
+                        category: "Vuelo",
+                        icon: "ph-airplane-landing",
+                        transportBadge: { text: "Aeropuerto BUD", color: "bg-slate-800 text-white" },
+                        desc: "Recogida de maletas y salida hacia la parada exterior del autobús 100E (justo frente a la salida de llegadas de la Terminal 2, siguiendo las líneas moradas del suelo).",
+                        mapsQuery: "Budapest Liszt Ferenc International Airport Terminal 2"
+                    },
+                    {
+                        time: "17:30",
+                        title: "Bus 100E directo al centro",
+                        category: "Transporte",
+                        icon: "ph-bus",
+                        transportBadge: { text: "BUS 100E (Directo)", color: "bg-[#e5007d] text-white" },
+                        price: "2.500 HUF (~6,25 €) / pers.",
+                        desc: "Frecuencia de festivo: cada 15–20 min. Paga acercando tu tarjeta/móvil contactless al lector naranja al subir o en la app BudapestGO. Bajaos en la última parada: Deák Ferenc tér (~40 min de trayecto).",
+                        tip: "No activéis todavía la Travelcard de 72 h; guardadla para mañana sábado a las 09:20.",
+                        mapsQuery: "Deak Ferenc ter Budapest 100E bus stop"
+                    },
+                    {
+                        time: "18:15",
+                        title: "Check-in en Kertész utca 33",
+                        category: "Alojamiento",
+                        icon: "ph-house-line",
+                        transportBadge: { text: "15 min a pie (1,2 km)", color: "bg-slate-200 text-slate-800" },
+                        desc: "Desde Deák Ferenc tér, caminad recto por la calle Király utca (llena de luces y ambiente) y girad a la derecha en Kertész utca 33. Dejad maletas y abrigaos bien (gorro y guantes).",
+                        mapsQuery: "Budapest, Kertesz u. 33, 1073 Hungary"
+                    },
+                    {
+                        time: "19:15",
+                        title: "Paseo nocturno: Mercadillo Városháza Park y Basílica",
+                        category: "Paseo Navideño",
+                        icon: "ph-sparkle",
+                        transportBadge: { text: "15 min a pie", color: "bg-slate-200 text-slate-800" },
+                        desc: "Bajad hasta Erzsébet tér y Városháza Park (donde sigue abierto el mercado navideño de invierno con casetas, luces y vino caliente hasta el 10 de enero) y asomaos a la plaza de la Basílica de San Esteban iluminada con su árbol gigante.",
+                        mapsQuery: "Varoshaza Park Budapest"
+                    },
+                    {
+                        time: "20:30",
+                        title: "Cena cerca del hotel (Gozsdu Udvar / Gettó Gulyás)",
+                        category: "Cena",
+                        icon: "ph-fork-knife",
+                        transportBadge: { text: "8 min a pie", color: "bg-slate-200 text-slate-800" },
+                        price: "8.000–14.000 HUF (~20–35 €) los 2",
+                        desc: "Hora perfecta para cenar sin prisas: id hacia Gozsdu Udvar (pasaje lleno de restaurantes abiertos en Año Nuevo) o probad comida húngara casera en Gettó Gulyás (Wesselényi u. 18).",
+                        mapsQuery: "Gozsdu Udvar Budapest"
+                    },
+                    {
+                        time: "22:00",
+                        title: "Postre imperial en el New York Café",
+                        category: "Romántico",
+                        icon: "ph-coffee",
+                        transportBadge: { text: "10 min a pie desde la cena", color: "bg-amber-500 text-slate-950" },
+                        price: "4.500–5.500 HUF (~11–14 €) / postre",
+                        desc: "Considerado el café más bonito del mundo (Erzsébet körút 9–11, abre hasta las 00:00). Ir después de cenar a tomar tarta Dobos o Eszterházy y el capuchino con lámina de oro (~5.200 HUF) es ideal porque hay menos cola. Después tenéis el hotel a solo 9 minutos andando.",
+                        tip: "Reservad mesa con antelación en su web para entrar directos sin esperar fuera.",
+                        link: { label: "Reservar New York Café", url: "https://newyorkcafe.hu/en/" },
+                        mapsQuery: "New York Cafe Budapest"
+                    }
+                ]
+            },
+            2: {
+                title: "Sábado 2 de enero · Parlamento, Danubio y Ópera (18:00)",
+                subtitle: "Parlamento a las 10:00, gala en la Ópera y noche en Barrio Judío · Activamos Travelcard 72h",
+                alert: "A las 09:20 activad en la app BudapestGO la Travelcard de 72 h (5.750 HUF ≈ 14,40 € por persona). Llevad DNI/Pasaporte + carné de estudiante para el Parlamento. La Ópera a las 18:00 es fija.",
+                steps: [
+                    {
+                        time: "09:20",
+                        title: "Camino al Parlamento de Hungría",
+                        category: "Transporte",
+                        icon: "ph-train",
+                        transportBadge: { text: "M1 Amarilla → M2 Roja", color: "bg-[#ffd800] text-slate-950" },
+                        desc: "1) Caminad 9 min hasta estación Oktogon y subid al Metro M1 (amarillo) dirección Vörösmarty tér (2 paradas hasta Deák Ferenc tér). 2) Cambiad al Metro M2 (rojo) dirección Déli pályaudvar y bajaos en la siguiente parada: Kossuth Lajos tér. Llegad 20 min antes por el control de seguridad.",
+                        mapsQuery: "Kossuth Lajos ter Budapest Parliament"
+                    },
+                    {
+                        time: "10:00",
+                        title: "Visita guiada al Parlamento (45 min)",
+                        category: "Imprescindible",
+                        icon: "ph-bank",
+                        transportBadge: { text: "Entrada reservada 10:00", color: "bg-amber-500 text-slate-950" },
+                        price: "7.000 HUF (~17,50 €) los 2 (Est. UE)",
+                        desc: "Primer turno de la mañana sin retrasos. Recorrido por la Escalera de Honor, la Cúpula y las Joyas de la Corona Húngara. Al tener 18 años y ser ciudadanos de la UE, pagáis mitad de precio (3.500 HUF cada uno) presentando DNI/Pasaporte + carné de estudiante.",
+                        link: { label: "Web Oficial Entradas", url: "https://jegymester.hu/parlament" },
+                        mapsQuery: "Hungarian Parliament Visitor Center"
+                    },
+                    {
+                        time: "11:00",
+                        title: "Paseo por el Danubio: Zapatos y Puente de las Cadenas",
+                        category: "Paseo",
+                        icon: "ph-footprints",
+                        transportBadge: { text: "18 min a pie (1,3 km)", color: "bg-slate-200 text-slate-800" },
+                        desc: "Bajad paseando junto al río pasando por el emotivo monumento de los Zapatos en la orilla del Danubio hasta llegar al icónico Puente de las Cadenas (Széchenyi Lánchíd), custodiado por sus leones de piedra.",
+                        mapsQuery: "Shoes on the Danube Bank Budapest"
+                    },
+                    {
+                        time: "12:15",
+                        title: "Aperitivo dulce en Molnár's Kürtőskalács y Fashion Street",
+                        category: "Gastronomía",
+                        icon: "ph-cookie",
+                        transportBadge: { text: "8 min a pie (Váci u. 31)", color: "bg-slate-200 text-slate-800" },
+                        price: "2.800 HUF (~7 €) / unidad",
+                        desc: "Parada obligatoria en Váci utca 31 (abierto 10:00–22:00) para probar el Chimney Cake húngaro horneado al momento sobre brasas con canela, nuez o chocolate. Justo al lado tenéis las casetas gastronómicas de Fashion Street.",
+                        mapsQuery: "Molnar's Kurtoskalacs Budapest"
+                    },
+                    {
+                        time: "13:45",
+                        title: "Comida en el centro (Belvárosi Lugas / Börze)",
+                        category: "Comida",
+                        icon: "ph-bowl-food",
+                        transportBadge: { text: "Zona Deák tér / Nádor u.", color: "bg-slate-200 text-slate-800" },
+                        price: "12.000–18.000 HUF (~30–45 €) los 2",
+                        desc: "Hora perfecta para comer sentados y tranquilos por el centro (por ejemplo en Belvárosi Lugas en Bajcsy-Zsilinszky út 15 o Börze en Nádor u. 23, ambos con comida húngara e internacional buenísima).",
+                        mapsQuery: "Belvarosi Lugas Etterem Budapest"
+                    },
+                    {
+                        time: "15:30",
+                        title: "Descanso en el hotel y cambio de ropa para la Ópera",
+                        category: "Preparación",
+                        icon: "ph-t-shirt",
+                        transportBadge: { text: "12 min a pie a Kertész u. 33", color: "bg-slate-200 text-slate-800" },
+                        desc: "Volved al apartamento a descansar un rato, ducharos y poneros arreglados para la función de la Ópera. Salid hacia las 17:30 (tenéis la Ópera a solo 10 minutos andando).",
+                        mapsQuery: "Budapest, Kertesz u. 33, 1073 Hungary"
+                    },
+                    {
+                        time: "18:00",
+                        title: "Función en la Ópera Estatal de Hungría",
+                        category: "Imprescindible",
+                        icon: "ph-music-notes",
+                        transportBadge: { text: "Andrássy út 22 (18:00 h)", color: "bg-burgundy text-white" },
+                        desc: "Uno de los teatros más lujosos y bonitos del mundo. Disfrutad del espectáculo en su sala principal dorada (duración aproximada hasta las 20:30).",
+                        link: { label: "Web Oficial Ópera", url: "https://www.opera.hu/en/programme/" },
+                        mapsQuery: "Hungarian State Opera Budapest"
+                    },
+                    {
+                        time: "21:00",
+                        title: "Cena en Barrio Judío (Karaván o Mazel Tov) + Szimpla Kert",
+                        category: "Cena y Noche",
+                        icon: "ph-disco-ball",
+                        transportBadge: { text: "12 min a pie (Kazinczy u.)", color: "bg-amber-500 text-slate-950" },
+                        price: "10.000–18.000 HUF (~25–45 €) cena",
+                        desc: "Cenad a vuestra hora en el callejón de food trucks con estufas Street Food Karaván o en el patio cubierto iluminado Mazel Tov (Akácfa u. 47). Justo al lado está Szimpla Kert (Kazinczy u. 14), el ruin pub más famoso (sábados abierto hasta las 04:00, entrada gratis). Hotel a 7 min a pie.",
+                        link: { label: "Reservar Mazel Tov (Opcional)", url: "https://mazeltov.hu/en" },
+                        mapsQuery: "Szimpla Kert Budapest"
+                    }
+                ]
+            },
+            3: {
+                title: "Domingo 3 de enero · Széchenyi (07:00), Feria, Hielo y Crucero",
+                subtitle: "Baño termal al amanecer, Parque de la Ciudad y barco iluminado",
+                alert: "Madrugón que merece muchísimo la pena: a las 07:00 abrís las puertas de las Termas Széchenyi con las piscinas exteriores humeando y casi sin gente. Llevad bañador, chanclas y toalla.",
+                steps: [
+                    {
+                        time: "06:35",
+                        title: "Metro M1 directo a las Termas Széchenyi",
+                        category: "Transporte",
+                        icon: "ph-train",
+                        transportBadge: { text: "M1 Oktogon → Széchenyi fürdő", color: "bg-[#ffd800] text-slate-950" },
+                        desc: "Caminad 9 min hasta Oktogon y coged la línea M1 amarilla dirección Mexikói út hasta la estación Széchenyi fürdő (5 paradas, 7 min), que os deja en la misma puerta del balneario.",
+                        mapsQuery: "Szechenyi Thermal Bath Budapest"
+                    },
+                    {
+                        time: "07:00",
+                        title: "Baños Termales Széchenyi (07:00 – 09:45)",
+                        category: "Estrella del día",
+                        icon: "ph-waves",
+                        transportBadge: { text: "Entrada 07:00 h", color: "bg-teal-700 text-white" },
+                        price: "21.000–25.000 HUF (~52–62 €) los 2",
+                        desc: "El balneario más famoso de Europa. Disfrutad casi 3 horas de sus piscinas exteriores a 38 °C humeando con el frío de enero y sus salas termales interiores antes de que lleguen los grupos turísticos a media mañana.",
+                        link: { label: "Entradas Oficiales Széchenyi", url: "https://www.szechenyibath.hu/" },
+                        mapsQuery: "Szechenyi Thermal Bath Budapest"
+                    },
+                    {
+                        time: "10:00",
+                        title: "Plaza de los Héroes y Castillo Vajdahunyad",
+                        category: "Visita",
+                        icon: "ph-castle-turret",
+                        transportBadge: { text: "5 min a pie en el parque", color: "bg-slate-200 text-slate-800" },
+                        desc: "Justo al salir de las termas recorred los patios gratuitos del Castillo Vajdahunyad (el 'Castillo de Drácula' de estilo transilvano) y salid a haceros la foto en la monumental Plaza de los Héroes.",
+                        mapsQuery: "Heroes' Square Budapest"
+                    },
+                    {
+                        time: "11:30",
+                        title: "Kürtőskalács al carbón en Édes Mackó",
+                        category: "Postre",
+                        icon: "ph-ice-cream",
+                        transportBadge: { text: "Állatkerti krt. 14", color: "bg-slate-200 text-slate-800" },
+                        price: "2.500–3.500 HUF (~6,25–8,75 €)",
+                        desc: "Parada dulce pegada al parque (abre 10:00–20:00) para probar el pastel chimenea relleno de crema de pistacho, chocolate o frambuesa y reponer fuerzas tras las termas.",
+                        mapsQuery: "Edes Macko kurtoskalacs-cukraszda Budapest"
+                    },
+                    {
+                        time: "12:15",
+                        title: "Feria invernal Happy Wonderland + Comida (13:45)",
+                        category: "Ocio y Comida",
+                        icon: "ph-balloon",
+                        transportBadge: { text: "En el Parque de la Ciudad", color: "bg-amber-500 text-slate-950" },
+                        desc: "Disfrutad de las atracciones y puestos callejeros de Happy Wonderland (fichas ~1.000 HUF). Sobre las 13:45 comed en los puestos de comida caliente de la feria o en los restaurantes del parque (como Paprika Vendéglő a 8 min a pie, famoso por su gulash). Si sobra rato antes de patinar, podéis subir al globo BallonFly.",
+                        mapsQuery: "Paprika Vendeglo Budapest"
+                    },
+                    {
+                        time: "16:00",
+                        title: "Patinaje sobre hielo frente al Castillo iluminado",
+                        category: "Estrella del día",
+                        icon: "ph-sneaker-move",
+                        transportBadge: { text: "Városligeti Műjégpálya", color: "bg-cyan-700 text-white" },
+                        price: "14.000–17.000 HUF (~35–42,50 €) los 2",
+                        desc: "La pista al aire libre más grande y bonita de Europa. Entrando a las 16:00 (llegad 15:35 para coger patines; llevad calcetines gordos) veréis encenderse los focos del Castillo Vajdahunyad justo delante mientras patináis (anochece a las 16:15).",
+                        link: { label: "Web Pista de Hielo", url: "https://mujegpalya.hu" },
+                        mapsQuery: "City Park Ice Rink Budapest"
+                    },
+                    {
+                        time: "18:10",
+                        title: "Metro directo al centro para el Crucero Nocturno",
+                        category: "Transporte",
+                        icon: "ph-train",
+                        transportBadge: { text: "M1 Hősök tere → Vörösmarty tér", color: "bg-[#ffd800] text-slate-950" },
+                        desc: "Salid de la pista a las 18:05 y coged la línea M1 amarilla hasta el final de línea (Vörösmarty tér, 7 paradas, 11 min). Caminad 4 min hasta los muelles de Vigadó tér.",
+                        mapsQuery: "Vigado ter Dock 7 Budapest"
+                    },
+                    {
+                        time: "19:00",
+                        title: "Crucero nocturno de 1 hora por el Danubio",
+                        category: "Romántico",
+                        icon: "ph-boat",
+                        transportBadge: { text: "Muelle Vigadó tér (19:00 h)", color: "bg-blue-900 text-white" },
+                        price: "28 € – 55 € (los 2)",
+                        desc: "A las 19:00 todo el Parlamento, los puentes y el Castillo de Buda están 100 % iluminados (las luces se apagan entre las 22:00 y 23:00). Silverline (~14 €/pers.) o Legenda (~27,50 €/pers. desde Dock 7 con copa incluida y audioguía en español).",
+                        tip: "Abrigaos bien para salir a la cubierta exterior frente al Parlamento iluminado.",
+                        link: { label: "Ver Legenda Cruises", url: "https://legenda.hu/en" },
+                        mapsQuery: "Vigado ter Dock 7 Budapest"
+                    },
+                    {
+                        time: "20:30",
+                        title: "Cena relajada por el centro (Király utca / Deák tér)",
+                        category: "Cena",
+                        icon: "ph-fork-knife",
+                        transportBadge: { text: "10 min a pie", color: "bg-slate-200 text-slate-800" },
+                        desc: "Al bajar del barco cenad tranquilos a vuestra hora por el centro o volviendo por Király utca hacia el alojamiento (por ejemplo en Komachi Bistro o VakVarjú Étterem en Paulay Ede u. 7).",
+                        mapsQuery: "VakVarju Etterem Budapest"
+                    }
+                ]
+            },
+            4: {
+                title: "Lunes 4 de enero · Mercado, Buda, Basílica y The Magic (20:00)",
+                subtitle: "Puente de la Libertad, miradores de Buda, mirador 360° y despedida Harry Potter",
+                alert: "Nota importante: Los lunes de semana impar el Funicular del Castillo cierra por mantenimiento, así que subimos en Bus 16 y bajamos por los ascensores panorámicos de Várkert Bazár. Cerramos el viaje a las 20:00 en The Magic.",
+                steps: [
+                    {
+                        time: "09:15",
+                        title: "Mercado Central de Budapest (Nagyvásárcsarnok)",
+                        category: "Visita",
+                        icon: "ph-storefront",
+                        transportBadge: { text: "Tranvía 47/49 → Fővám tér", color: "bg-[#ffd800] text-slate-950" },
+                        desc: "Id a Deák Ferenc tér y coged el tranvía 47 o 49 (2 paradas hasta Fővám tér). Entrad a ver este espectacular mercado histórico de 1897 por dentro, sus puestos de paprika, recuerdos y ambiente local.",
+                        mapsQuery: "Central Market Hall Budapest"
+                    },
+                    {
+                        time: "10:15",
+                        title: "Cruzar a pie el Puente de la Libertad (Szabadság híd)",
+                        category: "Paseo",
+                        icon: "ph-bridge",
+                        transportBadge: { text: "5 min a pie (Puente Verde)", color: "bg-emerald-700 text-white" },
+                        desc: "Justo en la puerta del Mercado Central cruzad andando el icónico puente verde de estilo Art Nouveau hasta la orilla de Buda (Szent Gellért tér) para haceros fotos con sus estructuras metálicas.",
+                        mapsQuery: "Liberty Bridge Budapest"
+                    },
+                    {
+                        time: "10:45",
+                        title: "Subida al Castillo de Buda y Palacio Real",
+                        category: "Imprescindible",
+                        icon: "ph-crown",
+                        transportBadge: { text: "Tranvía 19/41 + Ascensores Várkert", color: "bg-[#ffd800] text-slate-950" },
+                        desc: "Coged el tranvía 19 o 41 junto al río (2 paradas hasta Várkert Bazár) y subid por los jardines y ascensores gratuitos hasta los patios del Castillo de Buda, las vistas del Danubio y la Fuente de Matías.",
+                        mapsQuery: "Buda Castle Budapest"
+                    },
+                    {
+                        time: "12:00",
+                        title: "Iglesia de Matías, Bastión de los Pescadores y Ruszwurm",
+                        category: "Imprescindible",
+                        icon: "ph-sparkle",
+                        transportBadge: { text: "El mirador más romántico", color: "bg-amber-500 text-slate-950" },
+                        price: "~5.800 HUF (~14,50 €) los 2 (Iglesia)",
+                        desc: "Pasead 10 min por el casco antiguo hasta la Iglesia de Matías (tejado de cerámica de colores e interior neogótico) y el Bastión de los Pescadores (torres inferiores gratuitas con la mejor vista del Parlamento). Parad en la pastelería Ruszwurm (desde 1827) a probar su tarta krémes.",
+                        mapsQuery: "Fisherman's Bastion Budapest"
+                    },
+                    {
+                        time: "13:45",
+                        title: "Comida en Buda y bajada en Bus 16 hacia Pest",
+                        category: "Comida y Transporte",
+                        icon: "ph-fork-knife",
+                        transportBadge: { text: "BUS 16 → Deák Ferenc tér", color: "bg-[#009fe3] text-white" },
+                        desc: "Comed arriba en el barrio del Castillo (por ejemplo en Pest-Buda Bistro o Jamie Oliver's) y luego coged el autobús 16 en Szentháromság tér, que baja cruzando el Puente de las Cadenas hasta el centro de Pest.",
+                        mapsQuery: "Pest-Buda Bistro Budapest"
+                    },
+                    {
+                        time: "15:30",
+                        title: "Basílica de San Esteban (Cúpula 360°) y Policía Gordo",
+                        category: "Iglesia y Curiosidad",
+                        icon: "ph-church",
+                        transportBadge: { text: "6 min a pie desde Deák tér", color: "bg-slate-200 text-slate-800" },
+                        price: "9.000–12.000 HUF (~22–30 €) los 2",
+                        desc: "Subid a la terraza circular de la cúpula de la Basílica (96 m de altura) antes de que anochezca (16:15) para ver toda la ciudad desde arriba. Al salir, caminad 100 metros por la calle peatonal Zrínyi utca para haceros la foto frotándole la barriga a la Estatua del Policía Gordo.",
+                        mapsQuery: "Fat Policeman Statue Budapest"
+                    },
+                    {
+                        time: "17:15",
+                        title: "Gran Sinagoga de Budapest y atardecer en Budapest Eye",
+                        category: "Visita y Mirador",
+                        icon: "ph-ferris-wheel",
+                        transportBadge: { text: "10 min a pie (Dohány u. → Erzsébet tér)", color: "bg-slate-200 text-slate-800" },
+                        price: "9.800 HUF (~24,50 €) noria los 2",
+                        desc: "Pasead hasta la monumental Gran Sinagoga de Budapest (la más grande de Europa, Dohány u. 2) y subid después a la noria Budapest Eye en Erzsébet tér para ver toda la ciudad iluminada de noche desde 65 metros de altura.",
+                        mapsQuery: "Dohany Street Synagogue Budapest"
+                    },
+                    {
+                        time: "18:45",
+                        title: "Paso por el hotel para soltar mochilas",
+                        category: "Descanso",
+                        icon: "ph-house-line",
+                        transportBadge: { text: "12 min a pie", color: "bg-slate-200 text-slate-800" },
+                        desc: "Volved un momento a Kertész utca 33 a dejar bolsas y abrigos extra antes de ir andando 11 minutos hacia la última cena del viaje.",
+                        mapsQuery: "Budapest, Kertesz u. 33, 1073 Hungary"
+                    },
+                    {
+                        time: "20:00",
+                        title: "Cena mágica de despedida en The Magic Budapest",
+                        category: "Cena Temática",
+                        icon: "ph-magic-wand",
+                        transportBadge: { text: "Reserva 20:00 h (Hajós u. 25)", color: "bg-amber-500 text-slate-950" },
+                        price: "20.000–25.000 HUF (~50–62 €) los 2",
+                        desc: "El broche final perfecto para el viaje (último turno de cena entre semana). Restaurante ambientado en Harry Potter con hamburguesas negras, platos temáticos y pociones humeantes (con o sin alcohol).",
+                        link: { label: "Reservar mesa 20:00 en The Magic", url: "https://reservours.com/TheMagicBudapest" },
+                        mapsQuery: "The Magic Budapest Hajos u. 25"
+                    }
+                ]
+            },
+            5: {
+                title: "Martes 5 de enero · Vuelta a casa sin prisas",
+                subtitle: "Vuelo a las 12:15 · Salida del centro a las 08:30",
+                alert: "No salgáis de Deák Ferenc tér más tarde de las 08:45 para evitar cualquier atasco matinal rumbo al aeropuerto.",
+                steps: [
+                    {
+                        time: "07:50",
+                        title: "Check-out en Kertész utca 33",
+                        category: "Alojamiento",
+                        icon: "ph-suitcase-rolling",
+                        transportBadge: { text: "15 min a pie a Deák tér", color: "bg-slate-200 text-slate-800" },
+                        desc: "Revisión de pasaportes, cargadores y maletas. Caminad 15 minutos por Király utca hasta Deák Ferenc tér (o usad vuestra Travelcard 72h si aún está dentro de las 72 horas).",
+                        mapsQuery: "Deak Ferenc ter Budapest"
+                    },
+                    {
+                        time: "08:30",
+                        title: "Bus 100E al Aeropuerto Terminal 2",
+                        category: "Transporte",
+                        icon: "ph-bus",
+                        transportBadge: { text: "BUS 100E (Directo)", color: "bg-[#e5007d] text-white" },
+                        price: "2.500 HUF (~6,25 €) / pers.",
+                        desc: "Subid al 100E en Deák Ferenc tér (pago contactless a bordo o BudapestGO). Llegada estimada a la Terminal 2 sobre las 09:10, con 3 horas de margen para facturar y desayunar tranquilos.",
+                        mapsQuery: "Budapest Liszt Ferenc International Airport"
+                    },
+                    {
+                        time: "12:15",
+                        title: "Despegue de vuelta a casa",
+                        category: "Vuelo",
+                        icon: "ph-airplane-takeoff",
+                        transportBadge: { text: "Terminal 2A / 2B", color: "bg-slate-900 text-white" },
+                        desc: "¡Fin de una escapada inolvidable por Budapest!",
+                        mapsQuery: "Budapest Airport Terminal 2"
+                    }
+                ]
+            }
+        };
+
+        // =========================================================================
+        // BASE DE DATOS DE RESERVAS Y ENLACES OFICIALES
+        // =========================================================================
+        const bookingsData = [
+            {
+                id: "bk_parlamento",
+                title: "Parlamento de Hungría (Visita 45 min)",
+                when: "Sábado 2 enero · 10:00 h",
+                price: "7.000 HUF (~17,50 €) los 2",
+                note: "Seleccionad tarifa 'EU Student (6-24 years)' (3.500 HUF/pers.). ¡Se agotan rápido!",
+                url: "https://jegymester.hu/parlament",
+                urgent: true
+            },
+            {
+                id: "bk_opera",
+                title: "Ópera Estatal de Hungría",
+                when: "Sábado 2 enero · 18:00 h",
+                price: "Desde ~15–45 € / pers. según zona",
+                note: "Función fija del sábado 2 a las 18:00 en la web oficial.",
+                url: "https://www.opera.hu/en/programme/",
+                urgent: true
+            },
+            {
+                id: "bk_magic",
+                title: "Cena en The Magic Budapest (Harry Potter)",
+                when: "Lunes 4 enero · 20:00 h",
+                price: "Reserva gratuita (Cena ~50–62 € los 2)",
+                note: "Última mesa de cena disponible entre semana a las 20:00.",
+                url: "https://reservours.com/TheMagicBudapest",
+                urgent: true
+            },
+            {
+                id: "bk_nycafe",
+                title: "New York Café (Postre nocturno)",
+                when: "Viernes 1 enero · 22:00 h",
+                price: "Sin entrada (Consumición ~12–15 €/pers.)",
+                note: "Reservar mesa evita esperar cola en la calle.",
+                url: "https://newyorkcafe.hu/en/",
+                urgent: false
+            },
+            {
+                id: "bk_szechenyi",
+                title: "Baños Termales Széchenyi",
+                when: "Domingo 3 enero · 07:00 h",
+                price: "~21.000–25.000 HUF (~52–62 €) los 2",
+                note: "Entrada matinal a las 07:00 para disfrutarlo vacío.",
+                url: "https://www.szechenyibath.hu/",
+                urgent: false
+            },
+            {
+                id: "bk_hielo",
+                title: "Pista de Hielo Parque de la Ciudad",
+                when: "Domingo 3 enero · Turno 16:00–20:00",
+                price: "~14.000–17.000 HUF (~35–42 €) los 2",
+                note: "Entrada + alquiler de patines en la web oficial o en taquilla.",
+                url: "https://mujegpalya.hu",
+                urgent: false
+            },
+            {
+                id: "bk_crucero",
+                title: "Crucero Nocturno por el Danubio (1 h)",
+                when: "Domingo 3 enero · 19:00 h",
+                price: "28 € – 55 € (los 2)",
+                note: "Legenda Cruises (con copa y audioguía ES) o Silverline (económico).",
+                url: "https://legenda.hu/en",
+                urgent: false
+            }
+        ];
+
+        // =========================================================================
+        // BASE DE DATOS CHECKLIST MALETA / MOCHILA
+        // =========================================================================
+        const defaultPackingItems = [
+            { id: "pk_dni", text: "DNI o Pasaporte en vigor (obligatorio para entrar al Parlamento)", cat: "Documentos" },
+            { id: "pk_est", text: "Carné de estudiante (instituto/uni o ISIC) para descuento 50 % UE", cat: "Documentos" },
+            { id: "pk_app", text: "App BudapestGO descargada y tarjeta bancaria vinculada", cat: "Móvil" },
+            { id: "pk_banador", text: "Bañador para las Termas Széchenyi", cat: "Termas" },
+            { id: "pk_chanclas", text: "Chanclas de goma (obligatorias en las termas)", cat: "Termas" },
+            { id: "pk_toalla", text: "Toalla de microfibra (ahorra alquilarla en Széchenyi)", cat: "Termas" },
+            { id: "pk_abrigo", text: "Abrigo térmico, gorro, bufanda y guantes (-2 °C en el barco)", cat: "Ropa Invierno" },
+            { id: "pk_calcetines", text: "Calcetines altos y gordos para las botas de patinar sobre hielo", cat: "Ropa Invierno" },
+            { id: "pk_opera", text: "Conjunto arreglado para la noche en la Ópera", cat: "Ropa Invierno" }
+        ];
+
+        // =========================================================================
+        // RENDERIZADO Y ESTADO (LocalStorage)
+        // =========================================================================
+        let savedBookings = JSON.parse(localStorage.getItem('bp_bookings_2027') || '{}');
+        let savedPacking = JSON.parse(localStorage.getItem('bp_packing_2027') || '{}');
+
+        function cerrarMensajeAmor() {
+            const modal = document.getElementById('loveModal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => modal.remove(), 500);
+        }
+
+        function switchMainTab(tabName) {
+            document.querySelectorAll('.main-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.main-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-slate-950', 'shadow-md');
+                btn.classList.add('bg-slate-800/80', 'text-slate-300');
+            });
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('bg-slate-800/80', 'text-slate-300');
+            activeBtn.classList.add('bg-amber-500', 'text-slate-950', 'shadow-md');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectDay(dayNum) {
+            document.querySelectorAll('.day-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white', 'border-slate-900', 'shadow-sm');
+                btn.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+                btn.querySelector('div:first-child').classList.remove('text-amber-400');
+                btn.querySelector('div:first-child').classList.add('text-slate-400');
+            });
+
+            const activeBtn = document.getElementById(`day-btn-${dayNum}`);
+            activeBtn.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+            activeBtn.classList.add('bg-slate-900', 'text-white', 'border-slate-900', 'shadow-sm');
+            activeBtn.querySelector('div:first-child').classList.remove('text-slate-400');
+            activeBtn.querySelector('div:first-child').classList.add('text-amber-400');
+
+            renderDay(dayNum);
+        }
+
+        function renderDay(dayNum) {
+            const data = itineraryData[dayNum];
+            const container = document.getElementById('day-content-container');
+
+            let html = `
+                <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 mb-4 shadow-md border border-slate-800">
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-white">${data.title}</h2>
+                    <p class="text-xs sm:text-sm text-amber-400 font-medium mt-0.5">${data.subtitle}</p>
+                    ${data.alert ? `
+                        <div class="mt-3 bg-amber-500/15 border border-amber-400/30 rounded-xl p-3 flex items-start gap-2.5 text-xs text-amber-100 leading-relaxed">
+                            <i class="ph-bold ph-info text-amber-400 text-base shrink-0 mt-0.5"></i>
+                            <span>${data.alert}</span>
+                        </div>
+                    ` : ''}
+                </div>
+                <div class="space-y-4">
+            `;
+
+            data.steps.forEach((step) => {
+                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(step.mapsQuery)}`;
+                html += `
+                    <div class="step-item relative pl-9">
+                        <div class="step-line"></div>
+                        <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-slate-900 border-2 border-amber-500 flex items-center justify-center text-amber-400 z-10 shadow-sm">
+                            <i class="ph-bold ${step.icon} text-xs"></i>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 card-shadow hover:border-amber-300 transition-colors">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-mono font-bold text-sm text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">${step.time}</span>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${step.category}</span>
+                                </div>
+                                ${step.transportBadge ? `
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${step.transportBadge.color}">
+                                        ${step.transportBadge.text}
+                                    </span>
+                                ` : ''}
+                            </div>
+
+                            <h3 class="font-bold text-slate-900 text-base sm:text-lg leading-snug">${step.title}</h3>
+
+                            ${step.price ? `
+                                <div class="mt-1.5 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/70">
+                                    <i class="ph-bold ph-tag"></i>
+                                    <span>${step.price}</span>
+                                </div>
+                            ` : ''}
+
+                            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${step.desc}</p>
+
+                            ${step.tip ? `
+                                <div class="mt-2.5 bg-slate-50 border-l-2 border-amber-500 px-3 py-2 rounded-r-lg text-xs text-slate-700">
+                                    <strong class="text-slate-900">Detalle clave:</strong> ${step.tip}
+                                </div>
+                            ` : ''}
+
+                            <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-2">
+                                <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl transition-colors">
+                                    <i class="ph-bold ph-map-pin text-rose-600"></i>
+                                    <span>Abrir en Google Maps</span>
+                                </a>
+                                ${step.link ? `
+                                    <a href="${step.link.url}" target="_blank" rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-500 px-3 py-1.5 rounded-xl transition-colors shadow-sm">
+                                        <i class="ph-bold ph-ticket"></i>
+                                        <span>${step.link.label}</span>
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </a>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function renderBookings() {
+            const list = document.getElementById('bookings-list');
+            let completed = 0;
+
+            list.innerHTML = bookingsData.map(item => {
+                const isDone = !!savedBookings[item.id];
+                if (isDone) completed++;
+
+                return `
+                    <div class="bg-white rounded-2xl p-4 border ${isDone ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'} card-shadow transition-all">
+                        <div class="flex items-start gap-3">
+                            <button onclick="toggleBooking('${item.id}')" aria-label="Marcar reserva"
+                                class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-colors ${isDone ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 bg-white'}">
+                                ${isDone ? '<i class="ph-bold ph-check text-sm"></i>' : ''}
+                            </button>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center justify-between gap-1">
+                                    <h4 class="font-bold text-sm sm:text-base ${isDone ? 'line-through text-slate-400' : 'text-slate-900'}">${item.title}</h4>
+                                    ${item.urgent && !isDone ? '<span class="text-[10px] font-bold uppercase bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full">Reservar ya</span>' : ''}
+                                </div>
+                                <div class="text-xs font-semibold text-amber-700 mt-0.5">${item.when} · <span class="text-emerald-700">${item.price}</span></div>
+                                <p class="text-xs text-slate-600 mt-1">${item.note}</p>
+                                <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+                                    class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 px-3 py-1.5 rounded-xl transition-colors">
+                                    <span>Ir a web oficial</span>
+                                    <i class="ph-bold ph-arrow-up-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const total = bookingsData.length;
+            const pct = Math.round((completed / total) * 100);
+            document.getElementById('bookingBadge').textContent = `${completed}/${total}`;
+            document.getElementById('bookingProgressText').textContent = `${completed} de ${total} listas`;
+            document.getElementById('bookingProgressBar').style.width = `${pct}%`;
+        }
+
+        function toggleBooking(id) {
+            savedBookings[id] = !savedBookings[id];
+            localStorage.setItem('bp_bookings_2027', JSON.stringify(savedBookings));
+            renderBookings();
+        }
+
+        function renderPackingList() {
+            const list = document.getElementById('packing-list');
+            list.innerHTML = defaultPackingItems.map(item => {
+                const checked = !!savedPacking[item.id];
+                return `
+                    <label onclick="togglePacking('${item.id}')" class="flex items-center gap-3 p-3 rounded-xl border ${checked ? 'bg-slate-50 border-slate-200' : 'bg-white border-slate-200 hover:border-amber-300'} cursor-pointer transition-all select-none">
+                        <div class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 ${checked ? 'bg-amber-500 border-amber-500 text-slate-950' : 'border-slate-300'}">
+                            ${checked ? '<i class="ph-bold ph-check text-xs"></i>' : ''}
+                        </div>
+                        <div class="flex-1 text-xs sm:text-sm ${checked ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">
+                            ${item.text}
+                        </div>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-500 shrink-0">${item.cat}</span>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function togglePacking(id) {
+            savedPacking[id] = !savedPacking[id];
+            localStorage.setItem('bp_packing_2027', JSON.stringify(savedPacking));
+            renderPackingList();
+        }
+
+        function resetPackingList() {
+            savedPacking = {};
+            localStorage.removeItem('bp_packing_2027');
+            renderPackingList();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderDay(1);
+            renderBookings();
+            renderPackingList();
+        });
+    </script>
+</body>
+</html>
